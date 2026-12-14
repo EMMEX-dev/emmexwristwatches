@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f5f0;
+  --foreground: #111111;
+  --gold: #b89a5a;
+  --gold-dark: #92773f;
+  --ink: #111111;
+  --muted: #6f6b63;
+  --line: #ded9cf;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-gold: var(--gold);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.text-gold {
+  color: var(--gold);
+}
+
+.bg-gold {
+  background-color: var(--gold);
+}
+
+.border-gold {
+  border-color: var(--gold);
+}
+
+.container-shell {
+  width: min(1280px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.nav-link {
+  position: relative;
+  padding-block: 10px;
+  color: #d4d0c7;
+  transition: color 180ms ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: #ffffff;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  left: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 180ms ease;
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.gold-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  padding-inline: 24px;
+  color: #111111;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.gold-button:hover {
+  background: transparent;
+  color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.outline-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #4b4b4b;
+  padding-inline: 24px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition:
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.outline-button:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.featured-watch-card {
+  transform-origin: center bottom;
+  transition:
+    transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 420ms ease;
+}
+
+.featured-watch-card.is-entered {
+  animation: featured-card-arrive 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--watch-index, 0) * 120ms);
+}
+
+.featured-watch-card:hover {
+  transform: translateY(-9px);
+  box-shadow: 0 24px 55px rgb(17 17 17 / 14%);
+}
+
+.featured-watch-card__image {
+  perspective: 900px;
+}
+
+.featured-watch-card__photo {
+  transform: scale(1.015);
+  transition:
+    transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 700ms ease;
+  animation: featured-watch-float 5s ease-in-out infinite;
+  animation-delay: calc(var(--watch-index, 0) * -700ms);
+}
+
+.style-watch-card {
+  display: block;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgb(17 17 17 / 8%);
+  transition:
+    transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 450ms ease;
+}
+
+.style-watch-card.is-entered {
+  animation: style-card-arrive 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--style-index, 0) * 170ms);
+}
+
+.style-watch-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 28px 60px rgb(17 17 17 / 22%);
+}
+
+.style-watch-card__image {
+  perspective: 1000px;
+}
+
+.style-watch-card__photo {
+  transform: scale(1.02);
+  transition:
+    transform 1100ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 700ms ease;
+  animation: style-image-drift 4.5s ease-in-out infinite alternate;
+  animation-delay: calc(var(--style-index, 0) * -1100ms);
+}
+
+.style-watch-card:hover .style-watch-card__photo {
+  transform: scale(1.13) rotate(-1.25deg);
+  filter: contrast(1.06) saturate(1.12);
+  animation-play-state: paused;
+}
+
+.featured-watch-card:hover .featured-watch-card__photo {
+  transform: scale(1.11) rotate(-1.5deg);
+  filter: contrast(1.04) saturate(1.08);
+  animation-play-state: paused;
+}
+
+@keyframes style-card-arrive {
+  from {
+    opacity: 0;
+    translate: 0 56px;
+    scale: 0.95;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes style-image-drift {
+  0% {
+    translate: 0 12px;
+    scale: 1.03;
+    rotate: -1deg;
+  }
+  100% {
+    translate: 0 -18px;
+    scale: 1.12;
+    rotate: 1deg;
+  }
+}
+
+@keyframes featured-card-arrive {
+  from {
+    opacity: 0.25;
+    translate: 0 44px;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes featured-watch-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .featured-watch-card,
+  .featured-watch-card__photo,
+  .style-watch-card,
+  .style-watch-card__photo {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .container-shell {
+    width: min(100% - 32px, 1280px);
+  }
+}
